@@ -130,7 +130,7 @@ fs.writeFileSync(
     .replace(
       `)\n\nadd_executable(AOC\n`,
       `  src/year${year}/day${dayStr}/part1.cc
-src/year${year}/day${dayStr}/part2.cc
+  src/year${year}/day${dayStr}/part2.cc
 )
 
 add_executable(AOC
