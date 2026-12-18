@@ -10,7 +10,7 @@ pub fn part2(input: String) -> Result<String, String> {
   for index in 0..input.len() {
     match input.bytes().nth(index).unwrap() {
       b'\n' => {
-        if has_repeating_pair && has_repeat_with_sep{
+        if has_repeating_pair && has_repeat_with_sep {
           nice_count += 1;
         }
         has_repeating_pair = false;
@@ -21,18 +21,27 @@ pub fn part2(input: String) -> Result<String, String> {
       _ => {
         if index >= last_newline_index + 2 {
           let find = pairs.iter().find(|&elem| {
-            return elem.0[0] == input.bytes().nth(index).unwrap() && elem.0[1] == input.bytes().nth(index - 1).unwrap();
+            return elem.0[0] == input.bytes().nth(index).unwrap()
+              && elem.0[1] == input.bytes().nth(index - 1).unwrap();
           });
           if find != None {
             if *find.unwrap().1 <= index - 2 {
               has_repeating_pair = true;
             }
           } else {
-            pairs.insert([input.bytes().nth(index).unwrap(), input.bytes().nth(index - 1).unwrap()], index);
+            pairs.insert(
+              [
+                input.bytes().nth(index).unwrap(),
+                input.bytes().nth(index - 1).unwrap(),
+              ],
+              index,
+            );
           }
         }
 
-        if index >= last_newline_index + 3 && input.bytes().nth(index).unwrap() == input.bytes().nth(index - 2).unwrap() {
+        if index >= last_newline_index + 3
+          && input.bytes().nth(index).unwrap() == input.bytes().nth(index - 2).unwrap()
+        {
           has_repeat_with_sep = true;
         }
       }
