@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::fs::File;
 use std::io::Write;
 use std::process::exit;
@@ -21,21 +20,22 @@ fn main() {
   }
   let mut problems_rs = problems_rs.unwrap();
   let mut problems_rs_content = String::new();
+  problems_rs_content.push_str("use std::collections::BTreeMap;\n");
   problems_rs_content.push_str("use super::solutions::Problems;\n");
   problems_rs_content.push_str("use super::solutions::Problem;\n");
   problems_rs_content.push_str("pub fn get_problems() -> Problems {\n");
-  problems_rs_content.push_str("  let mut problems = Problems::from_iter(vec![");
+  problems_rs_content.push_str("  let mut problems = BTreeMap::new();\n");
 
   for problem in problems::get_problems_list() {
     problems_rs_content.push_str(&format!(
-      r#"    (
+      r#"    problems.insert(
       "{}".to_string(),
       Problem {{
         input_file_path: "{}".to_string(),
         solution: {},
         answer_file_path: "{}".to_string(),
       }},
-    ),
+    );
 "#,
       format!("{}/{:02}/{}", problem.year, problem.day, problem.part),
       format!("src/year{}/day{:02}/input.txt", problem.year, problem.day),
@@ -50,7 +50,7 @@ fn main() {
     ));
   }
 
-  problems_rs_content.push_str("  ]);\n");
+  problems_rs_content.push_str("\n");
   problems_rs_content.push_str("  return problems;\n");
   problems_rs_content.push_str("}\n");
   if problems_rs

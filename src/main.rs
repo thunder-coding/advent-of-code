@@ -1,4 +1,3 @@
-#![feature(btree_cursors)]
 use std::io::Write;
 use std::process::exit;
 use std::{env::args, fs::File, io::Read};
@@ -37,28 +36,16 @@ fn main() {
       write = true;
       continue;
     }
-    // Gotta love the Rust fanboys who wanna replace everything with Rust, but not look at how
-    // terrible Rust actually is. I mean it doesn't even have lower_bound and upper_bound, I mean it
-    // does but only in nightly. mEm0rY sAfE
-    // Honestly I do like the idea of a memory safe language, but I don't like being as stubborn as
-    // Rust on that. I like being on C++'s stand: memory safe but optionally allows you to shoot
-    // yourself in your foot
-    let mut lower_bound = problems.lower_bound(std::ops::Bound::Included(arg));
-    while !lower_bound.peek_next().is_none() {
-      let next = lower_bound.next().unwrap();
-      if !next.0.starts_with(arg) {
-        break;
-      }
-
-      let input_file = File::open(next.1.input_file_path.to_string());
+    for (name, problem) in problems.range::<String, _>(arg..) {
+      let input_file = File::open(problem.input_file_path.clone());
       if input_file.is_err() {
-        eprintln!("Failed to open input file: {}", next.1.input_file_path);
+        eprintln!("Failed to open input file: {}", problem.input_file_path);
         failure = true;
         continue;
       }
       let mut input = String::new();
       let _ = input_file.unwrap().read_to_string(&mut input);
-      let received_answer = (next.1.solution)(input);
+      let received_answer = (problem.solution)(input);
       if received_answer.is_err() {
         eprintln!("{}", received_answer.unwrap_err());
         failure = true;
@@ -69,9 +56,9 @@ fn main() {
         let answer_file = File::options()
           .write(true)
           .create(true)
-          .open(next.1.answer_file_path.to_string());
+          .open(problem.answer_file_path.clone());
         if answer_file.is_err() {
-          eprintln!("Failed to open answer file: {}", next.1.answer_file_path);
+          eprintln!("Failed to open answer file: {}", problem.answer_file_path);
           failure = true;
           continue;
         }
@@ -79,11 +66,11 @@ fn main() {
           .unwrap()
           .write_all(received_answer.as_bytes())
           .unwrap();
-        println!("Successfully written the answer for {}", next.0);
+        println!("Successfully written the answer for {}", name);
       } else if check {
-        let answer_file = File::open(next.1.answer_file_path.to_string());
+        let answer_file = File::open(problem.answer_file_path.clone());
         if answer_file.is_err() {
-          eprintln!("Failed to open answer file: {}", next.1.answer_file_path);
+          eprintln!("Failed to open answer file: {}", problem.answer_file_path);
           failure = true;
           continue;
         }
@@ -94,14 +81,14 @@ fn main() {
             r#"Solution to {} does not match the answer
 Expected answer: {}
 Got:             {}"#,
-            next.0, answer, received_answer
+            name, answer, received_answer
           );
           failure = true;
           continue;
         }
-        println!("PASS: {}", next.0);
+        println!("PASS: {}", name);
       } else {
-        println!("{}: {}", next.0, received_answer);
+        println!("{}: {}", name, received_answer);
       }
     }
   }
