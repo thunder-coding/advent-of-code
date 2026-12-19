@@ -30,9 +30,32 @@ fs.mkdirSync(day_folder, { recursive: true });
 
 fs.writeFileSync(
   `${day_folder}/mod.rs`,
-  `pub mod part1;
+  `pub mod parse;
+pub mod part1;
 pub mod part2;`,
 );
+
+fs.writeFileSync(
+  `${day_folder}/parse.rs`,
+  ``
+)
+
+fs.writeFileSync(
+  `${day_folder}/parse.cc`,
+  ''
+)
+
+fs.writeFileSync(
+  `${day_folder}/parse.h`,
+  `#ifndef ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_PARSE_H
+#define ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_PARSE_H
+
+namespace Year${year}::Day${dayStr} {
+
+} // namespace Year${year}::Day${dayStr}
+
+#endif
+)`)
 
 for (let part of [1, 2]) {
   fs.writeFileSync(
@@ -131,6 +154,7 @@ fs.writeFileSync(
       `)\n\nadd_executable(AOC\n`,
       `  src/year${year}/day${dayStr}/part1.cc
   src/year${year}/day${dayStr}/part2.cc
+  src/year${year}/day${dayStr}/parse.cc
 )
 
 add_executable(AOC
