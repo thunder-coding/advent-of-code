@@ -78,7 +78,7 @@ auto Part${part}(const std::string& input) -> std::string {
 
   fs.writeFileSync(
     `${day_folder}/part${part}.rs`,
-    `use crate::year2015::day07::common::*;
+    `use crate::year2015::day${dayStr}::common::*;
 
 pub fn part${part}(input: String) -> Result<String, String> {
   return Err(input);
