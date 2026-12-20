@@ -7,8 +7,8 @@ auto Year2015::Day05::Part1(const std::string& input) -> std::string {
   bool has_naughty_pair = false;
   unsigned int vowel_count = 0;
   unsigned int nice_count = 0;
-  for (size_t index = 0, last_newline_index = 0;
-       index < input.size(); index++) {
+  for (size_t index = 0, last_newline_index = 0; index < input.size();
+       index++) {
     switch (input[index]) {
       case '\n':
         if (vowel_count >= 3 && has_twice_letters && !has_naughty_pair) {

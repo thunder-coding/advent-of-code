@@ -10,7 +10,7 @@
 
 auto Year2015::Day06::Part2(const std::string& input) -> std::string {
   std::string_view in(input.begin(), input.end());
-  
+
   constexpr std::string_view kTurnOn = "turn on ";
   constexpr std::string_view kTurnOff = "turn off ";
   constexpr std::string_view kToggle = "toggle ";
@@ -49,7 +49,8 @@ auto Year2015::Day06::Part2(const std::string& input) -> std::string {
 
     int x1, y1, x2, y2;
     int len = 0;
-    if (std::sscanf(in.data(), "%d,%d through %d,%d%n", &x1, &y1, &x2, &y2, &len) != 4) {
+    if (std::sscanf(in.data(), "%d,%d through %d,%d%n", &x1, &y1, &x2, &y2,
+                    &len) != 4) {
       throw std::runtime_error("Failed to parse coordinates.");
     }
     in = in.substr(len);
@@ -60,10 +61,10 @@ auto Year2015::Day06::Part2(const std::string& input) -> std::string {
     if (x2 < x1) std::swap(x1, x2);
     if (y2 < y1) std::swap(y1, y2);
 
-    switch(op) {
+    switch (op) {
       case Operation::TurnOn: {
         for (int x = x1; x <= x2; x++) {
-          for(int y = y1; y <= y2; y++) {
+          for (int y = y1; y <= y2; y++) {
             lights[x][y]++;
           }
         }
@@ -71,7 +72,7 @@ auto Year2015::Day06::Part2(const std::string& input) -> std::string {
       }
       case Operation::TurnOff: {
         for (int x = x1; x <= x2; x++) {
-          for(int y = y1; y <= y2; y++) {
+          for (int y = y1; y <= y2; y++) {
             lights[x][y] = std::max(0, lights[x][y] - 1);
           }
         }
@@ -79,7 +80,7 @@ auto Year2015::Day06::Part2(const std::string& input) -> std::string {
       }
       case Operation::Toggle: {
         for (int x = x1; x <= x2; x++) {
-          for(int y = y1; y <= y2; y++) {
+          for (int y = y1; y <= y2; y++) {
             lights[x][y] += 2;
           }
         }

@@ -33,7 +33,7 @@ auto Year2015::Day05::Part2(const std::string& input) -> std::string {
         if (index >= last_newline_index + 2) {
           const auto& find = pairs.find(hash(input[index], input[index - 1]));
           if (find != pairs.end()) {
-            if(find->second <= index - 2) {
+            if (find->second <= index - 2) {
               has_repeating_pair = true;
             }
           } else {
