@@ -30,23 +30,27 @@ fs.mkdirSync(day_folder, { recursive: true });
 
 fs.writeFileSync(
   `${day_folder}/mod.rs`,
-  `pub mod parse;
+  `pub mod common;
 pub mod part1;
 pub mod part2;`,
 );
 
 fs.writeFileSync(
-  `${day_folder}/parse.rs`,
+  `${day_folder}/common.rs`,
   ``
 )
 
 fs.writeFileSync(
-  `${day_folder}/parse.cc`,
-  ''
+  `${day_folder}/common.cc`,
+  `#include "common.h"
+
+namespace Year${year}::Day${dayStr} {
+
+}`
 )
 
 fs.writeFileSync(
-  `${day_folder}/parse.h`,
+  `${day_folder}/common.h`,
   `#ifndef ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_PARSE_H
 #define ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_PARSE_H
 
@@ -64,15 +68,20 @@ for (let part of [1, 2]) {
 
 #include "../solutions.h"
 
-auto Year${year}::Day${dayStr}::Part${part}(const std::string& input) -> std::string {
-  return input;
+namespace Year${year}::Day${dayStr} {
+
+auto Part${part}(const std::string& input) -> std::string {
+  return Err(input);
+}
 }`,
   );
 
   fs.writeFileSync(
     `${day_folder}/part${part}.rs`,
-    `pub fn part${part}(input: String) -> Result<String, String> {
-  return input;
+    `use crate::year2015::day07::common::*;
+
+pub fn part${part}(input: String) -> Result<String, String> {
+  return Err(input);
 }`,
   );
 }
@@ -154,7 +163,7 @@ fs.writeFileSync(
       `)\n\nadd_executable(AOC\n`,
       `  src/year${year}/day${dayStr}/part1.cc
   src/year${year}/day${dayStr}/part2.cc
-  src/year${year}/day${dayStr}/parse.cc
+  src/year${year}/day${dayStr}/common.cc
 )
 
 add_executable(AOC
