@@ -28,6 +28,8 @@ add_library(AOCSolutionLib SHARED
   src/year2015/day07/part1.cc
   src/year2015/day07/part2.cc
   src/year2015/day07/parse.cc
+  src/year2015/day08/part1.cc
+  src/year2015/day08/part2.cc
 )
 
 add_executable(AOC
