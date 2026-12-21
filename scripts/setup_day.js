@@ -58,8 +58,7 @@ namespace Year${year}::Day${dayStr} {
 
 } // namespace Year${year}::Day${dayStr}
 
-#endif
-)`)
+#endif`)
 
 for (let part of [1, 2]) {
   fs.writeFileSync(
