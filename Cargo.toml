@@ -12,7 +12,7 @@ name = "AOCTests"
 path = "src/tests/main.rs"
 
 [dependencies]
-libc = "0.2.171"
+libc = "0.2.192"
 
 [build-dependencies]
-libc = "0.2.171"
+libc = "0.2.192"
