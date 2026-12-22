@@ -37,6 +37,9 @@ fn main() {
       continue;
     }
     for (name, problem) in problems.range::<String, _>(arg..) {
+      if !name.starts_with(arg) {
+        break;
+      }
       let input_file = File::open(problem.input_file_path.clone());
       if input_file.is_err() {
         eprintln!("Failed to open input file: {}", problem.input_file_path);
