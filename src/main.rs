@@ -59,6 +59,7 @@ fn main() {
         let answer_file = File::options()
           .write(true)
           .create(true)
+          .truncate(true)
           .open(problem.answer_file_path.clone());
         if answer_file.is_err() {
           eprintln!("Failed to open answer file: {}", problem.answer_file_path);
