@@ -51,8 +51,8 @@ namespace Year${year}::Day${dayStr} {
 
 fs.writeFileSync(
   `${day_folder}/common.h`,
-  `#ifndef ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_PARSE_H
-#define ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_PARSE_H
+  `#ifndef ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_COMMON_H
+#define ADVENT_OF_CODE_YEAR${year}_DAY${dayStr}_COMMON_H
 
 namespace Year${year}::Day${dayStr} {
 
