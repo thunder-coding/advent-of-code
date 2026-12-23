@@ -39,6 +39,7 @@ using Problems = std::map<std::string, Problem>;
   macro(__VA_ARGS__, 13) \
   macro(__VA_ARGS__, 14) \
   macro(__VA_ARGS__, 15) \
+  macro(__VA_ARGS__, 16) \
   macro(__VA_ARGS__, 17) \
   macro(__VA_ARGS__, 18) \
   macro(__VA_ARGS__, 19) \

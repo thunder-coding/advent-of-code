@@ -10,7 +10,11 @@ struct Parser {
   std::string_view::iterator it;
   std::string_view::iterator end;
   Parser(const std::string_view& input);
-  [[nodiscard]] std::vector<Parser> lines();
+  Parser(const std::string_view::iterator& beg,
+         const std::string_view::iterator& end);
+  [[nodiscard]] std::string_view get() const;
+  [[nodiscard]] std::vector<Parser> lines() const;
+  [[nodiscard]] std::vector<Parser> split(const std::string_view& other) const;
   [[nodiscard]] std::string eatTill(char ch);
   [[nodiscard]] uint64_t eatNumber();
   [[nodiscard]] int64_t eatSignedNumber();

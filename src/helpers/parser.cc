@@ -17,7 +17,11 @@ Parser::Parser(const std::string_view& input)
     }
   }
 }
-[[nodiscard]] std::vector<Parser> Parser::lines() {
+Parser::Parser(const std::string_view::iterator& beg,
+               const std::string_view::iterator& end)
+    : Parser(std::string_view(beg, end)) {}
+
+[[nodiscard]] std::vector<Parser> Parser::lines() const {
   std::vector<Parser> result;
   auto line_start = it;
 
@@ -40,6 +44,27 @@ Parser::Parser(const std::string_view& input)
     line_start = next_start;
   }
 
+  return result;
+}
+
+[[nodiscard]] std::string_view Parser::get() const {
+  return std::string_view(it, end);
+}
+
+[[nodiscard]] std::vector<Parser> Parser::split(const std::string_view& other) const {
+  std::vector<Parser> result;
+  auto start = it;
+
+  while (start != end) {
+    std::string_view remaining(start, end);
+    auto find = remaining.find(other);
+    if (find == std::string_view::npos) {
+      result.emplace_back(start, end);
+      break;
+    }
+    result.emplace_back(start, start + find);
+    start += (find + other.length());
+  }
   return result;
 }
 
