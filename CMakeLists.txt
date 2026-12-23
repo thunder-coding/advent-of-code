@@ -7,6 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(AOCHelper SHARED
   src/helpers/md5.cc
+  src/helpers/parser.cc
 )
 
 add_library(AOCSolutionLib SHARED
@@ -44,6 +45,9 @@ add_library(AOCSolutionLib SHARED
   src/year2015/day13/part1.cc
   src/year2015/day13/part2.cc
   src/year2015/day13/common.cc
+  src/year2015/day14/part1.cc
+  src/year2015/day14/part2.cc
+  src/year2015/day14/common.cc
 )
 
 add_executable(AOC

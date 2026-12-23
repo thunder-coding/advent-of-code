@@ -1,0 +1,70 @@
+#include "parser.h"
+
+#include <cstdint>
+#include <format>
+#include <stdexcept>
+#include <string>
+#include <string_view>
+#include <vector>
+namespace Helpers {
+Parser::Parser(const std::string_view& input)
+    : it(input.begin()), end(input.end()) {
+  // Get rid of trailing new line
+  if (end != it && *(end - 1) == '\n') {
+    --end;
+    if (end != it && *(end - 1) == '\r') {
+      --end;
+    }
+  }
+}
+
+[[nodiscard]] std::string Parser::eatTill(const char ch) {
+  std::string s = "";
+  while (it != end && *it != ch) {
+    s += *it;
+    it++;
+  }
+  return s;
+}
+
+[[nodiscard]] uint64_t Parser::eatNumber() {
+  uint64_t num = 0;
+  while (it != end && *it >= '0' && *it <= '9') {
+    num *= 10;
+    num += (*it - '0');
+    it++;
+  }
+  return num;
+}
+[[nodiscard]] int64_t Parser::eatSignedNumber() {
+  if (it != end && *it == '-') {
+    it++;
+    return -this->eatNumber();
+  }
+  return this->eatNumber();
+}
+void Parser::eatPrefix(const std::string_view& prefix) {
+  std::string_view str(it, end);
+  if (!str.starts_with(prefix)) {
+    throw std::runtime_error(
+        std::format("Expected prefix \"{}\" not found.", prefix));
+  }
+  it += prefix.length();
+}
+void Parser::eatSuffix(const std::string_view& suffix) {
+  std::string_view str(it, end);
+  if (!str.ends_with(suffix)) {
+    throw std::runtime_error(
+        std::format("Expected suffix \"{}\" not found.", suffix));
+  }
+  end -= suffix.length();
+}
+void Parser::expectEmpty() {
+  if (it != end) {
+    throw std::runtime_error(
+        std::format("Expected string to be empty, found \"{}\"",
+                    std::string_view(it, end)));
+  }
+}
+
+}  // namespace Helpers
