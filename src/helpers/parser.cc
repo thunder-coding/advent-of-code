@@ -51,7 +51,8 @@ Parser::Parser(const std::string_view::iterator& beg,
   return std::string_view(it, end);
 }
 
-[[nodiscard]] std::vector<Parser> Parser::split(const std::string_view& other) const {
+[[nodiscard]] std::vector<Parser> Parser::split(
+    const std::string_view& other) const {
   std::vector<Parser> result;
   auto start = it;
 

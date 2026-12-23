@@ -18,6 +18,6 @@ struct Sue {
 };
 
 auto parse(const std::string_view& input) -> std::vector<Sue>;
-} // namespace Year2015::Day16
+}  // namespace Year2015::Day16
 
 #endif
