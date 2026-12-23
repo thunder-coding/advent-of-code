@@ -8,7 +8,7 @@
 namespace Year2015::Day14 {
 auto parse(const std::string_view& input) -> std::vector<Reindeer> {
   std::vector<Reindeer> reindeers;
-  for (auto& line : Helpers::Parser::lines(input)) {
+  for (auto& line : Helpers::Parser(input).lines()) {
     Reindeer reindeer;
     reindeer.name = line.eatTill(' ');
     line.eatPrefix(" can fly ");

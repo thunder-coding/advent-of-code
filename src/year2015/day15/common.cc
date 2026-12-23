@@ -33,7 +33,7 @@ auto Cookie::get_score() -> int64_t {
 
 auto parse(const std::string_view& input) -> std::vector<Ingredient> {
   std::vector<Ingredient> ingredients = {};
-  for (auto& line : Helpers::Parser::lines(input)) {
+  for (auto& line : Helpers::Parser(input).lines()) {
     const auto name = line.eatTill(':');
 
     line.eatPrefix(": capacity ");

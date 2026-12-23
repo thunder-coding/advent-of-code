@@ -17,6 +17,31 @@ Parser::Parser(const std::string_view& input)
     }
   }
 }
+[[nodiscard]] std::vector<Parser> Parser::lines() {
+  std::vector<Parser> result;
+  auto line_start = it;
+
+  while (line_start != end) {
+    auto line_end = line_start;
+    while (line_end != end && *line_end != '\n') {
+      ++line_end;
+    }
+
+    auto next_start = line_end;
+    if (next_start != end) {
+      next_start++;
+    }
+    if (line_end != line_start && *(line_end - 1) == '\r') {
+      --line_end;
+    }
+
+    result.push_back(std::string_view(line_start, line_end));
+
+    line_start = next_start;
+  }
+
+  return result;
+}
 
 [[nodiscard]] std::string Parser::eatTill(const char ch) {
   std::string s = "";
