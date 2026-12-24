@@ -48,5 +48,6 @@ pub fn get_problems_list() -> ProblemList {
   add_problems_for_day!(problems_list, 2015, 15);
   add_problems_for_day!(problems_list, 2015, 16);
   add_problems_for_day!(problems_list, 2015, 17);
+  add_problems_for_day!(problems_list, 2015, 18);
   return problems_list;
 }
