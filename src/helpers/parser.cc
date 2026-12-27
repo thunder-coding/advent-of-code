@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <format>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -68,6 +69,25 @@ Parser::Parser(const std::string_view::iterator& beg,
   }
   return result;
 }
+[[nodiscard]] std::array<Parser, 2> Parser::splitOnce(
+    const std::string_view& other) const {
+  std::string_view sv(it, end);
+  auto find = sv.find(other);
+  if (find == std::string_view::npos) {
+    throw std::runtime_error(std::format("Expected splitting with {}.", other));
+  }
+  return {Parser(it, it + find), Parser(it + find + other.size(), end)};
+}
+[[nodiscard]] std::optional<std::array<Parser, 2>> Parser::maybeSplitOnce(
+    const std::string_view& other) const noexcept {
+  std::string_view sv(it, end);
+  auto find = sv.find(other);
+  if (find == std::string_view::npos) {
+    return std::nullopt;
+  }
+  return std::optional<std::array<Parser, 2>>(
+      {Parser(it, it + find), Parser(it + find + other.size(), end)});
+}
 
 [[nodiscard]] std::string Parser::eatTill(const char ch) {
   std::string s = "";
@@ -78,7 +98,7 @@ Parser::Parser(const std::string_view::iterator& beg,
   return s;
 }
 
-[[nodiscard]] uint64_t Parser::eatNumber() {
+[[nodiscard]] uint64_t Parser::eatNumber() noexcept {
   uint64_t num = 0;
   while (it != end && *it >= '0' && *it <= '9') {
     num *= 10;
@@ -87,7 +107,7 @@ Parser::Parser(const std::string_view::iterator& beg,
   }
   return num;
 }
-[[nodiscard]] int64_t Parser::eatSignedNumber() {
+[[nodiscard]] int64_t Parser::eatSignedNumber() noexcept {
   if (it != end && *it == '-') {
     it++;
     return -this->eatNumber();
@@ -102,6 +122,15 @@ void Parser::eatPrefix(const std::string_view& prefix) {
   }
   it += prefix.length();
 }
+[[nodiscard]] bool Parser::maybeEatPrefix(
+    const std::string_view& prefix) noexcept {
+  std::string_view str(it, end);
+  if (!str.starts_with(prefix)) {
+    return false;
+  }
+  it += prefix.length();
+  return true;
+}
 void Parser::eatSuffix(const std::string_view& suffix) {
   std::string_view str(it, end);
   if (!str.ends_with(suffix)) {
@@ -110,6 +139,15 @@ void Parser::eatSuffix(const std::string_view& suffix) {
   }
   end -= suffix.length();
 }
+[[nodiscard]] bool Parser::maybeEatSuffix(
+    const std::string_view& suffix) noexcept {
+  std::string_view str(it, end);
+  if (!str.ends_with(suffix)) {
+    return false;
+  }
+  end -= suffix.length();
+  return true;
+}
 void Parser::expectEmpty() {
   if (it != end) {
     throw std::runtime_error(
@@ -117,5 +155,5 @@ void Parser::expectEmpty() {
                     std::string_view(it, end)));
   }
 }
-
+bool Parser::isEmpty() const noexcept { return it == end; }
 }  // namespace Helpers
